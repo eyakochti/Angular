@@ -1,0 +1,12 @@
+<h2>Détails de la suggestion</h2>
+
+<div *ngIf="suggestion">
+
+  <h3>{{ suggestion.title }}</h3>
+  <p>{{ suggestion.description }}</p>
+
+</div>
+
+<br>
+
+<a routerLink="/suggestions">Back to list</a>
