@@ -55,10 +55,22 @@ export class ListSuggestionComponent {
   }
 
   addToFavorites(s: Suggestion) {
+  //ken ma3mtch l if fi kol mara bch nezel fha add to favourite bch tetzedli , nwali 3andi nafs e liste barcha marat
     if (!this.favorites.includes(s)) {
       this.favorites.push(s);
     }
   }
+
+  //version avec find : 
+  /*
+  addToFavorites(s: Suggestion) {
+      const exists = this.favourites.find(f => f.id == s.id);
+
+      if(!exists){
+      this.favorites.push(s);
+    }
+  }
+  */
 
   get filteredSuggestions(): Suggestion[] {
     return this.suggestions.filter(s =>

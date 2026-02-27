@@ -1,0 +1,83 @@
+<h2>Ajouter une suggestion</h2>
+
+<form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()">
+
+  <!-- ================= Titre ================= -->
+  <label>Titre :</label>
+  <input type="text" formControlName="title">
+
+  <div *ngIf="title?.invalid && title?.touched" style="color:red">
+
+    <div *ngIf="title?.errors?.['required']">
+      Le titre est obligatoire.
+    </div>
+
+    <div *ngIf="title?.errors?.['minlength']">
+      Le titre doit contenir au minimum 5 caractères.
+    </div>
+
+    <div *ngIf="title?.errors?.['pattern']">
+      Le titre doit commencer par une majuscule et contenir uniquement des lettres.
+    </div>
+
+  </div>
+
+  <br><br>
+
+  <!-- ================= Description ================= -->
+  <label>Description :</label>
+  <textarea formControlName="description"></textarea>
+
+  <div *ngIf="description?.invalid && description?.touched" style="color:red">
+
+    <div *ngIf="description?.errors?.['required']">
+      La description est obligatoire.
+    </div>
+
+    <div *ngIf="description?.errors?.['minlength']">
+      La description doit contenir au minimum 30 caractères.
+    </div>
+
+  </div>
+
+  <br><br>
+
+  <!-- ================= Catégorie ================= -->
+  <label>Catégorie :</label>
+
+  <select formControlName="category">
+    <option value="">Choisir une catégorie</option>
+
+    <option *ngFor="let cat of categories" [value]="cat">
+      {{ cat }}
+    </option>
+  </select>
+
+  <div *ngIf="category?.invalid && category?.touched" style="color:red">
+    La catégorie est obligatoire.
+  </div>
+
+  <br><br>
+
+  <!-- ================= Date ================= -->
+  <label>Date :</label>
+  <input type="text"
+         [value]="suggestionForm.get('date')?.value | date:'dd/MM/yyyy'"
+         readonly>
+
+  <br><br>
+
+  <!-- ================= Status ================= -->
+  <label>Status :</label>
+  <input type="text"
+         [value]="suggestionForm.get('status')?.value"
+         readonly>
+
+  <br><br>
+
+  <!-- ================= Bouton ================= -->
+  <button type="submit" [disabled]="suggestionForm.invalid">
+    Soumettre
+  </button>
+
+</form>

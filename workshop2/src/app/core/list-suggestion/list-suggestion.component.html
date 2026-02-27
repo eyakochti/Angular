@@ -9,7 +9,7 @@
 
 <!-- LISTE DES SUGGESTIONS -->
 
-
+<!-- 7atina hnee filtered suggestions -->
 <div *ngFor="let suggestion of filteredSuggestions" class="card">
 
 
@@ -32,11 +32,11 @@
 
   <br><br>
 
-  <!-- Boutons cachés si refusée -->
+  <!-- Boutons cachés si refusée (el bloc yodher ki yabda mch refusé)-->
   <div *ngIf="suggestion.status !== 'refusee'">
 
     <button (click)="likeSuggestion(suggestion)">
-      👍 Like {{ suggestion.nbLikes }}
+      👍 Like {{ suggestion.nbLikes }}  <!-- nafichi f likes -->
     </button>
 
     <button (click)="addToFavorites(suggestion)">

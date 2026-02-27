@@ -1,5 +1,11 @@
 <h2>Liste des suggestions</h2>
 
+<button routerLink="add">
+  ➕ Ajouter suggestion
+</button>
+
+<hr>
+
 <div *ngFor="let suggestion of suggestions">
 
   <h3>{{ suggestion.title }}</h3>
