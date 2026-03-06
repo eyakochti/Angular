@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { Suggestion } from '../../../models/suggestion';
+import { SuggestionService } from '../../../core/services/suggestion.service';
 
 @Component({
   selector: 'app-suggestion-details',
@@ -8,22 +10,78 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class SuggestionDetailsComponent implements OnInit {
 
-  id!: number;
+  suggestion!: Suggestion;
 
-  suggestions = [
-    { id: 1, title: 'Team building', description: 'Description 1' },
-    { id: 2, title: 'Reservation', description: 'Description 2' },
-    { id: 3, title: 'Rewards', description: 'Description 3' }
-  ];
-
-  suggestion: any;
-
-  constructor(private route: ActivatedRoute) {}
+  constructor(
+    private route: ActivatedRoute,
+    private suggestionService: SuggestionService
+  ) {}
 
   ngOnInit(): void {
-    this.id = Number(this.route.snapshot.paramMap.get('id'));
 
-    this.suggestion = this.suggestions.find(s => s.id === this.id);
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+
+    this.suggestionService.getSuggestionById(id).subscribe(data => {
+      this.suggestion = data;
+    });
+
   }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Suggestion } from '../../../models/suggestion';
+import { SuggestionService } from '../../../core/services/suggestion.service';
+
+@Component({
+  selector: 'app-suggestion-details',
+  templateUrl: './suggestion-details.component.html',
+  styleUrls: ['./suggestion-details.component.css']
+})
+export class SuggestionDetailsComponent implements OnInit {
+
+  suggestion!: Suggestion;
+
+  constructor(
+    private route: ActivatedRoute,
+    private suggestionService: SuggestionService
+  ) {}
+
+  ngOnInit(): void {
+
+    // récupérer id depuis URL
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+
+    // récupérer liste depuis service
+    const suggestions = this.suggestionService.getSuggestionsList();
+
+    // filtrage par id
+    this.suggestion = suggestions.find(s => s.id === id)!;
+
+  }
+
+}*/

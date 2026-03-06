@@ -1,33 +1,24 @@
-/*import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { SuggestionsComponent } from './suggestions.component';
-
-const routes: Routes = [{ path: '', component: SuggestionsComponent }];
-
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
-})
-export class SuggestionsRoutingModule { }*/
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+
 import { SuggestionListComponent } from './suggestion-list/suggestion-list.component';
 import { SuggestionDetailsComponent } from './suggestion-details/suggestion-details.component';
 import { SuggestionFormComponent } from './suggestion-form/suggestion-form.component';
 
 const routes: Routes = [
 
-  { path: '', component: SuggestionListComponent },
+ { path: '', component: SuggestionListComponent },
 
-   { path: 'add', component: SuggestionFormComponent },
+ { path: 'add', component: SuggestionFormComponent },
 
-  { path: ':id', component: SuggestionDetailsComponent }
+ { path: 'add/:id', component: SuggestionFormComponent },
+
+ { path: ':id', component: SuggestionDetailsComponent }
 
 ];
 
 @NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+ imports: [RouterModule.forChild(routes)],
+ exports: [RouterModule]
 })
-export class SuggestionsRoutingModule { }
-
+export class SuggestionsRoutingModule {}

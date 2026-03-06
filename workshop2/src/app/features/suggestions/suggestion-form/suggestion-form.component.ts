@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Suggestion } from '../../../models/suggestion';
-import { Router } from '@angular/router';
-import { SuggestionService } from '../suggestion.service';
+import { Router, ActivatedRoute } from '@angular/router';
+import { SuggestionService } from '../../../core/services/suggestion.service';
 
 @Component({
   selector: 'app-suggestion-form',
@@ -12,6 +12,10 @@ import { SuggestionService } from '../suggestion.service';
 export class SuggestionFormComponent implements OnInit {
 
   suggestionForm!: FormGroup;
+
+  id!: number;
+
+  suggestion!: Suggestion;
 
   categories: string[] = [
     'Infrastructure et bâtiments',
@@ -26,35 +30,20 @@ export class SuggestionFormComponent implements OnInit {
     'Autre'
   ];
 
-  suggestions: Suggestion[] = [];
-
-  /*constructor(private fb: FormBuilder) {}*/
   constructor(
-  private fb: FormBuilder,
-  private suggestionService: SuggestionService,
-  private router: Router
-) {}
+    private fb: FormBuilder,
+    private suggestionService: SuggestionService,
+    private router: Router,
+    private actR: ActivatedRoute
+  ) {}
 
   ngOnInit(): void {
 
     this.suggestionForm = this.fb.group({
 
-      title: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(5),
-          Validators.pattern('^[A-Z][a-zA-Z]*$')
-        ]
-      ],
+      title: ['', [Validators.required, Validators.minLength(5)]],
 
-      description: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(30)
-        ]
-      ],
+      description: ['', [Validators.required, Validators.minLength(30)]],
 
       category: ['', Validators.required],
 
@@ -64,43 +53,77 @@ export class SuggestionFormComponent implements OnInit {
 
     });
 
+    this.id = this.actR.snapshot.params['id'];
+
+    if(this.id){
+
+      this.suggestionService.getSuggestionById(this.id).subscribe(data => {
+
+        this.suggestion = data;
+
+        this.suggestionForm.patchValue(this.suggestion);
+
+      });
+
+    }
+
   }
 
-  onSubmit() {
+  onSubmit(){
 
-  if (this.suggestionForm.valid) {
+    if(this.suggestionForm.valid){
 
-    const newSuggestion: Suggestion = {
-      id: 0,
-      title: this.title?.value,
-      description: this.description?.value,
-      category: this.category?.value,
-      date: new Date(),
-      status: 'en attente',
-      nbLikes: 0
-    };
+      const suggestion: Suggestion = {
 
-    this.suggestionService.addSuggestion(newSuggestion);
+        id: this.id ? this.id : 0,
 
-    alert("Suggestion ajoutée avec succès");
+        title: this.suggestionForm.value.title,
 
-    // redicrection
-    this.router.navigate(['/suggestions']);
+        description: this.suggestionForm.value.description,
+
+        category: this.suggestionForm.value.category,
+
+        date: new Date(),
+
+        status: 'en attente',
+
+        nbLikes: 0
+
+      };
+
+      if(this.id){
+
+        this.suggestionService.updateSuggestion(suggestion).subscribe(() => {
+
+          this.router.navigate(['/suggestions']);
+
+        });
+
+      }
+
+      else{
+
+        this.suggestionService.addSuggestion(suggestion).subscribe(() => {
+
+          this.router.navigate(['/suggestions']);
+
+        });
+
+      }
+
+    }
+
   }
+  get title() {
+  return this.suggestionForm.get('title');
 }
 
-  // geters pr faciliter le html
+get description() {
+  return this.suggestionForm.get('description');
+}
 
-  get title() {
-    return this.suggestionForm.get('title');
-  }
-
-  get description() {
-    return this.suggestionForm.get('description');
-  }
-
-  get category() {
-    return this.suggestionForm.get('category');
-  }
+get category() {
+  return this.suggestionForm.get('category');
+}
 
 }

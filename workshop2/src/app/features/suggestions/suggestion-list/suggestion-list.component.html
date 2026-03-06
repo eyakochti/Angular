@@ -1,21 +1,104 @@
-<h2>Liste des suggestions</h2>
+<h2 class="title">Liste des suggestions</h2>
 
-<button routerLink="add">
-  ➕ Ajouter suggestion
-</button>
+<div class="top-bar">
 
-<hr>
+  <input
+    class="search"
+    type="text"
+    placeholder="Rechercher une suggestion"
+    [(ngModel)]="searchText"
+  >
 
-<div *ngFor="let suggestion of suggestions">
-
-  <h3>{{ suggestion.title }}</h3>
-
-  <p>{{ suggestion.description }}</p>
-
-  <button [routerLink]="[suggestion.id]">
-    Details
+  <button class="add-btn" routerLink="add">
+    + Ajouter suggestion
   </button>
 
-  <hr>
+</div>
+
+
+<!-- MESSAGE SI AUCUNE SUGGESTION -->
+
+<div *ngIf="filteredSuggestions.length === 0" class="empty">
+
+  Aucune suggestion disponible pour le moment.
+
+</div>
+
+
+<!-- LISTE DES SUGGESTIONS -->
+
+<div class="container">
+
+  <div *ngFor="let suggestion of filteredSuggestions" class="card">
+
+    <h3>{{ suggestion.title }}</h3>
+
+    <p class="meta">
+      <span class="category">{{ suggestion.category }}</span>
+      • {{ suggestion.date | date:'dd MMM yyyy' }}
+    </p>
+
+    <p class="description">
+      {{ suggestion.description }}
+    </p>
+
+
+    <!-- STATUS -->
+
+    <span class="status accepted" *ngIf="suggestion.status === 'acceptee'">
+      ACCEPTÉE
+    </span>
+
+    <span class="status refused" *ngIf="suggestion.status === 'refusee'">
+      REFUSÉE
+    </span>
+
+    <span class="status pending" *ngIf="suggestion.status === 'en attente'">
+      EN ATTENTE
+    </span>
+
+
+    <!-- ACTIONS -->
+
+    <div class="actions">
+
+      <button class="like" (click)="likeSuggestion(suggestion)">
+        👍 Like {{ suggestion.nbLikes }}
+      </button>
+
+      <button class="fav" (click)="addToFavorites(suggestion)">
+        ❤️ Ajouter aux favoris
+      </button>
+
+      <button class="details" [routerLink]="[suggestion.id]">
+        Details
+      </button>
+
+      <button class="delete" (click)="deleteSuggestion(suggestion.id)">
+        🗑 Supprimer
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- FAVORITES -->
+
+<h2 class="title">Liste des favoris</h2>
+
+<div *ngIf="favorites.length === 0" class="empty">
+
+  Aucun favori pour le moment.
+
+</div>
+
+<div *ngFor="let fav of favorites" class="card">
+
+  <h3>{{ fav.title }}</h3>
+
+  <p>{{ fav.description }}</p>
 
 </div>

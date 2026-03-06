@@ -1,12 +1,25 @@
-<h2>Détails de la suggestion</h2>
+<div class="details-container">
 
-<div *ngIf="suggestion">
+  <h2>Détails de la suggestion</h2>
 
   <h3>{{ suggestion.title }}</h3>
+
   <p>{{ suggestion.description }}</p>
 
+  <p>
+    <strong>Catégorie :</strong> {{ suggestion.category }}
+  </p>
+
+  <p>
+    <strong>Status :</strong> {{ suggestion.status }}
+  </p>
+
+  <button routerLink="/suggestions">
+    Retour à la liste
+  </button>
+
+  <button [routerLink]="['/suggestions/add', suggestion.id]">
+    Update
+  </button>
+
 </div>
-
-<br>
-
-<a routerLink="/suggestions">Back to list</a>
